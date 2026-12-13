@@ -1,6 +1,6 @@
 {
   "name": "vue-iztro",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "基于 iztro 的 Vue 紫微斗数星盘组件",
   "type": "module",
   "license": "MIT",

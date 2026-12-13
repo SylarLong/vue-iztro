@@ -95,6 +95,49 @@ import BirthChart from "./components/BirthChart.vue";
 | `width` | 数字按像素处理，也可使用 CSS 长度或百分比 |
 | `centerPalaceAlign` | 是否居中显示中宫信息 |
 
+### 从出生时间选择时辰
+
+`birthTime` 和 `horoscopeHour` 使用同一套索引。每个区间包含起始时间，不包含结束时间。例如 05:00 使用索引 3，23:30 使用索引 12。
+
+| 索引 | 时辰 | 时间段 |
+| --- | --- | --- |
+| 0 | 早子 | 00:00–01:00 |
+| 1 | 丑 | 01:00–03:00 |
+| 2 | 寅 | 03:00–05:00 |
+| 3 | 卯 | 05:00–07:00 |
+| 4 | 辰 | 07:00–09:00 |
+| 5 | 巳 | 09:00–11:00 |
+| 6 | 午 | 11:00–13:00 |
+| 7 | 未 | 13:00–15:00 |
+| 8 | 申 | 15:00–17:00 |
+| 9 | 酉 | 17:00–19:00 |
+| 10 | 戌 | 19:00–21:00 |
+| 11 | 亥 | 21:00–23:00 |
+| 12 | 晚子 | 23:00–次日 00:00 |
+
+### 用 TypeScript 传入农历生日
+
+在 TypeScript 项目中，可以把第 3 步的组件文件替换为以下示例。用 `IztrolabeProps` 检查表单数据，再使用 `v-bind` 一次传入所有参数。
+
+```vue
+<script setup lang="ts">
+import { Iztrolabe, type IztrolabeProps } from "vue-iztro";
+
+const chart: IztrolabeProps = {
+  birthday: "2000-08-16",
+  birthdayType: "lunar",
+  isLeapMonth: false,
+  birthTime: 3,
+  gender: "female",
+  lang: "zh-CN",
+};
+</script>
+
+<template>
+  <Iztrolabe v-bind="chart" />
+</template>
+```
+
 ### 示例：中州地盘与自定义流时颜色
 
 将第 3 步中的星盘标签替换为以下内容。主题变量只作用于当前星盘。
