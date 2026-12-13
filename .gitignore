@@ -1,0 +1,10 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+
+.pnpm-store/
+*.tgz
+.npmrc
+.env*
+.DS_Store

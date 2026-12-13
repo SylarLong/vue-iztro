@@ -1,0 +1,68 @@
+{
+  "name": "vue-iztro",
+  "version": "0.1.0",
+  "description": "基于 iztro 的 Vue 紫微斗数星盘组件",
+  "type": "module",
+  "license": "MIT",
+  "types": "./dist/index.d.ts",
+  "module": "./dist/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./style.css": "./dist/style.css"
+  },
+  "files": [
+    "dist/index.js",
+    "dist/index.d.ts",
+    "dist/types.d.ts",
+    "dist/style.css"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "dev": "vite --config tests/vite.config.ts",
+    "typecheck": "vue-tsc --noEmit",
+    "build": "vite build && tsc --declaration --emitDeclarationOnly",
+    "test": "playwright test",
+    "prepack": "npm run build",
+    "verify": "npm run build && node --test tests/chart.test.mjs"
+  },
+  "dependencies": {
+    "iztro": "2.6.5",
+    "lunar-lite": "^0.2.9"
+  },
+  "peerDependencies": {
+    "vue": "^3.3.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.2",
+    "@vitejs/plugin-vue": "^5.2.4",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.0",
+    "vue": "^3.5.0",
+    "vue-tsc": "^3.1.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "author": "Sylar Long",
+  "homepage": "https://iztro.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SylarLong/vue-iztro.git"
+  },
+  "bugs": {
+    "url": "https://github.com/SylarLong/vue-iztro/issues"
+  },
+  "keywords": [
+    "vue",
+    "vue3",
+    "iztro",
+    "ziweidoushu",
+    "紫微斗数"
+  ],
+  "packageManager": "pnpm@9.12.3"
+}
